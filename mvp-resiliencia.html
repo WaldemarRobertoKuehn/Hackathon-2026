@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetomaMPE — Protótipo MVP | Resiliência Climática para Pequenos Negócios</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1b4332;
+      --primary-hover: #2d6a4f;
+      --primary-soft: #ecfdf5;
+      --accent: #0284c7;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    /* Banner de Modo Crise */
+    .crisis-banner {
+      display: none;
+      background: linear-gradient(90deg, #991b1b, #dc2626, #b91c1c);
+      color: #fff;
+      padding: 12px 20px;
+      font-size: 0.92rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      animation: pulseBg 2.4s infinite;
+    }
+
+    body.crisis-mode .crisis-banner {
+      display: flex;
+    }
+
+    @keyframes pulseBg {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.1); }
+    }
+
+    /* Layout App */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    @media (max-width: 900px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static !important;
+        height: auto !important;
+      }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2d6a4f, #52b788);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+
+    .business-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+
+    .business-pill strong {
+      display: block;
+      color: #fff;
+      font-size: 0.86rem;
+      margin-bottom: 2px;
+    }
+
+    .offline-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: #86efac;
+      margin-top: 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .nav-btn.active {
+      background: #1b4332;
+      color: #fff;
+    }
+
+    .nav-phase {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sim-btn {
+      width: 100%;
+      border: none;
+      background: #dc2626;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .sim-btn:hover { background: #b91c1c; }
+
+    body.crisis-mode .sim-btn {
+      background: #16a34a;
+    }
+
+    .mvp-badge {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    /* Main area */
+    .main {
+      padding: 24px 28px 48px;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .page-header h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .page-header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .ods-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ods-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* KPI / Score */
+    .score-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .score-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: conic-gradient(var(--score-color, #16a34a) calc(var(--score, 65) * 1%), #e2e8f0 0);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .score-inner {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-ok { background: var(--success-soft); color: var(--success); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-wa { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .btn-wa:hover { background: #15803d; }
+
+    /* Lists / Checklists */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .check-item:hover { border-color: #94a3b8; }
+
+    .check-item.done {
+      background: var(--success-soft);
+      border-color: #bbf7d0;
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      color: #166534;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .check-title { font-weight: 600; font-size: 0.9rem; }
+    .check-desc { font-size: 0.79rem; color: var(--muted); }
+
+    /* Team Check-in */
+    .team-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      flex-wrap: wrap;
+    }
+
+    .team-info strong { display: block; font-size: 0.9rem; }
+    .team-info span { font-size: 0.78rem; color: var(--muted); }
+
+    .team-actions { display: flex; gap: 6px; align-items: center; }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    textarea { min-height: 70px; resize: vertical; }
+
+    /* Evidence & Vault items */
+    .record-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--surface-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .record-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      display: none;
+      z-index: 999;
+      max-width: 360px;
+    }
+
+    .toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #16a34a;
+      transition: width 0.25s ease;
+    }
+
+    .partner-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--surface-2);
+    }
+
+    .partner-card strong { font-size: 0.92rem; display: block; margin-bottom: 3px; }
+    .partner-card p { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- Banner de Alerta Crítico (ativado no Modo Crise) -->
+  <div class="crisis-banner" id="crisisBanner">
+    <div>
+      <strong>🚨 ALERTA LARANJA / VERMELHO — DEFESA CIVIL / INMET:</strong>
+      Risco alto de alagamento nas próximas 2h na região (Rio do Sul / SC). Ative o Protocolo de 15 minutos e confirme a segurança da equipe!
+    </div>
+    <button class="btn" style="background:#fff; color:#991b1b; border:none;" onclick="switchView('durante')">
+      Abrir Protocolo de Crise →
+    </button>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">🛡️</div>
+        <div>
+          <h1>RetomaMPE</h1>
+          <span>Resiliência Climática • MVP</span>
+        </div>
+      </div>
+
+      <div class="business-pill">
+        <strong>☕ Padaria & Café Central (ME)</strong>
+        Rio do Sul / SC • 6 colaboradores
+        <div class="offline-tag">● Plano salvo offline no dispositivo</div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">
+          <span>📊 Visão Geral</span>
+          <span class="nav-phase">Resumo</span>
+        </button>
+        <button class="nav-btn" data-view="antes" onclick="switchView('antes')">
+          <span>🧭 Diagnóstico & Plano</span>
+          <span class="nav-phase">Antes</span>
+        </button>
+        <button class="nav-btn" data-view="durante" onclick="switchView('durante')">
+          <span>🚨 Crise & Equipe</span>
+          <span class="nav-phase">Durante</span>
+        </button>
+        <button class="nav-btn" data-view="cofre" onclick="switchView('cofre')">
+          <span>📁 Cofre & Provas</span>
+          <span class="nav-phase">Provas</span>
+        </button>
+        <button class="nav-btn" data-view="depois" onclick="switchView('depois')">
+          <span>🤝 Retomada & Rede</span>
+          <span class="nav-phase">Depois</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sim-btn" id="btnCrisisToggle" onclick="toggleCrisisMode()">
+          ⚡ Simular Alerta de Enchente
+        </button>
+        <div class="mvp-badge">
+          Hackathon 2026 • Desafio 03<br/>
+          Alinhado à Matriz CSD & ODS 2030
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main">
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="page-header">
+          <div>
+            <h2>Painel de Resiliência do Negócio</h2>
+            <p>Acompanhe riscos climáticos, proteção da equipe e preparação antes, durante e depois de eventos extremos.</p>
+          </div>
+          <div class="ods-chips">
+            <span class="ods-chip" style="background:#3F7E44">ODS 13</span>
+            <span class="ods-chip" style="background:#A21942">ODS 8</span>
+            <span class="ods-chip" style="background:#FD9D24">ODS 11</span>
+            <span class="ods-chip" style="background:#FD6925">ODS 9</span>
+            <span class="ods-chip" style="background:#4C9F38">ODS 3</span>
+            <span class="ods-chip" style="background:#19486A">ODS 17</span>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>🛡️ Índice de Resiliência</h3>
+            <div class="score-wrap">
+              <div class="score-circle" id="scoreCircle" style="--score: 50; --score-color: #d97706;">
+                <div class="score-inner" id="scoreValue">50%</div>
+              </div>
+              <div>
+                <span class="status-pill pill-warn" id="scoreStatus">Atenção: Médio</span>
+                <p style="font-size:0.8rem; color:var(--muted); margin-top:6px;">
+                  Calculado com base no seu autodiagnóstico preventivo e cofre digital.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🌦️ Monitoramento Local</h3>
+            <div id="weatherStatusBox">
+              <span class="status-pill pill-ok">● Normal — Sem alertas ativos</span>
+              <p style="font-size:0.84rem; margin-top:8px; color:var(--muted);">
+                Integração prevista com <strong>Defesa Civil, CEMADEN e INMET</strong> para Rio do Sul / SC.
+              </p>
+              <button class="btn" style="margin-top:10px;" onclick="toggleCrisisMode()">
+                ⚡ Testar Alerta de Enchente
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>👥 Proteção da Equipe</h3>
+            <div style="font-size:1.5rem; font-weight:800; margin:6px 0;" id="dashTeamSafe">6 / 6</div>
+            <p style="font-size:0.82rem; color:var(--muted);">
+              Colaboradores com check-in de segurança confirmado (Metas ODS 8.8 e 3.d).
+            </p>
+            <button class="btn" style="margin-top:10px;" onclick="switchView('durante')">
+              Ver Check-in da Equipe →
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>🎯 Como este MVP resolve a Matriz CSD</h3>
+            <ul style="padding-left:18px; font-size:0.86rem; color:#334155; display:flex; flex-direction:column; gap:7px; margin-top:6px;">
+              <li><strong>Antes (ODS 13.1 / 11.b):</strong> Autodiagnóstico simples de risco + plano de ação de baixo custo para evitar reincidência de perdas.</li>
+              <li><strong>Durante (ODS 13.3 / 8.8 / 3.d):</strong> Alerta antecipado + checklist de 15 minutos + check-in de segurança dos trabalhadores (funciona offline e via WhatsApp).</li>
+              <li><strong>Provas (ODS 9.3):</strong> Cofre digital de notas/inventário + registro rápido de danos com data e local para destravar seguro e crédito.</li>
+              <li><strong>Depois (ODS 8.3 / 11.5 / 17.17):</strong> Guia de crédito emergencial sem dívida predatória + rede local (Defesa Civil, Sebrae, cooperativas) + campanha de retomada de clientela.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>💡 Modelo de Sustentabilidade (Eixo Gestão e Negócios)</h3>
+            <p class="card-sub">Como viabilizar o acesso gratuito para MEIs e microempresas com caixa apertado:</p>
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:0.85rem;">
+              <div class="partner-card">
+                <strong>Modelo B2B2C (Patrocínio de Ecossistema)</strong>
+                <p style="margin-bottom:0;">Cooperativas de crédito, seguradoras, associações comerciais e prefeituras patrocinam a plataforma para reduzir inadimplência e sinistros na carteira de MPEs.</p>
+              </div>
+              <div class="partner-card">
+                <strong>Impacto Mensurável (ODS 2030)</strong>
+                <p style="margin-bottom:0;">Painel de indicadores: redução do tempo médio de retomada, % de estoque protegido, trabalhadores alcançados e prejuízo evitado.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ANTES (DIAGNÓSTICO & PLANO PREVENTIVO) -->
+      <section class="view" id="view-antes">
+        <div class="page-header">
+          <div>
+            <h2>Diagnóstico & Plano Preventivo (Antes)</h2>
+            <p>Marque o que seu negócio já implementou. O Índice de Resiliência é recalculado em tempo real.</p>
+          </div>
+          <div class="ods-chips">
+            <span class="ods-chip" style="background:#3F7E44">ODS 13.1</span>
+            <span class="ods-chip" style="background:#FD9D24">ODS 11.b</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h3>📋 Checklist de Preparação Preventiva (Baixo Custo)</h3>
+          <div class="progress-bar"><div class="progress-fill" id="prepProgress" style="width:50%"></div></div>
+          <p class="card-sub" id="prepSummary">3 de 6 ações concluídas</p>
+          <div class="check-list" id="prepList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: DURANTE (CRISE & PROTEÇÃO DA EQUIPE) -->
+      <section class="view" id="view-durante">
+        <div class="page-header">
+          <div>
+            <h2>Protocolo de Crise & Proteção de Pessoas (Durante)</h2>
+            <p>Ações rápidas para os primeiros 15 minutos de alerta e confirmação de segurança dos trabalhadores.</p>
+          </div>
+          <div class="ods-chips">
+            <span class="ods-chip" style="background:#3F7E44">ODS 13.3</span>
+            <span class="ods-chip" style="background:#A21942">ODS 8.8</span>
+            <span class="ods-chip" style="background:#4C9F38">ODS 3.d</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>⏱️ Checklist de Emergência (15 minutos)</h3>
+            <p class="card-sub">Salvo offline no celular para uso mesmo sem energia ou internet.</p>
+            <div class="check-list" id="crisisChecklist"></div>
+            <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-wa" onclick="showToast('✅ Alerta + Checklist enviados para o grupo da equipe no WhatsApp!')">
+                💬 Enviar Checklist via WhatsApp
+              </button>
+              <button class="btn" onclick="resetCrisisChecklist()">↺ Reiniciar Checklist</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>👥 Check-in de Segurança dos Trabalhadores</h3>
+            <p class="card-sub">Acompanhe em tempo real quem já está em local seguro ou precisa de apoio.</p>
+            <div class="check-list" id="teamList"></div>
+            <div style="margin-top:14px;">
+              <button class="btn btn-primary" onclick="requestAllCheckin()">
+                📢 Disparar Pedido de Check-in ("Você está seguro?")
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: COFRE DIGITAL & REGISTRO DE DANOS -->
+      <section class="view" id="view-cofre">
+        <div class="page-header">
+          <div>
+            <h2>Cofre Digital & Comprovação de Danos</h2>
+            <p>Proteja documentos críticos em nuvem e gere relatórios rápidos de perdas para seguro, Defesa Civil e crédito.</p>
+          </div>
+          <div class="ods-chips">
+            <span class="ods-chip" style="background:#FD6925">ODS 9.3</span>
+            <span class="ods-chip" style="background:#A21942">ODS 8.3</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>📸 Registrar Evidência de Dano</h3>
+            <p class="card-sub">Combate a dificuldade de comprovar prejuízos (levantada na pesquisa do hackathon).</p>
+            <div class="form-grid">
+              <div>
+                <label class="field-label">Categoria do Dano</label>
+                <select id="dmgCategory">
+                  <option value="Estoque / Mercadorias">Estoque / Mercadorias</option>
+                  <option value="Equipamentos / Máquinas">Equipamentos / Máquinas</option>
+                  <option value="Móveis / Estrutura">Móveis / Estrutura</option>
+                  <option value="Paralisação / Energia">Paralisação / Energia</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Prejuízo Estimado (R$)</label>
+                <input type="number" id="dmgValue" placeholder="Ex: 8500" min="0" />
+              </div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label class="field-label">Descrição do ocorrido</label>
+              <textarea id="dmgDesc" placeholder="Ex: Água atingiu 40cm no depósito, danificando 2 freezers e estoque de farinha..."></textarea>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="addDamageRecord()">+ Registrar Evidência com Data/GPS</button>
+              <button class="btn" onclick="exportDamageReport()">📄 Gerar Relatório para Seguro/Crédito</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🔐 Cofre de Documentos Essenciais</h3>
+            <p class="card-sub">Cópias seguras fora do imóvel físico para agilizar a retomada.</p>
+            <div class="check-list" id="vaultList">
+              <div class="record-item">
+                <div>
+                  <strong>Cartão CNPJ & Contrato Social</strong>
+                  <div class="record-meta">Atualizado em 10/11/2026 • Backup em nuvem ✅</div>
+                </div>
+                <span class="status-pill pill-ok">Protegido</span>
+              </div>
+              <div class="record-item">
+                <div>
+                  <strong>Inventário de Estoque & Equipamentos</strong>
+                  <div class="record-meta">42 itens + notas fiscais • Backup em nuvem ✅</div>
+                </div>
+                <span class="status-pill pill-ok">Protegido</span>
+              </div>
+              <div class="record-item">
+                <div>
+                  <strong>Lista de Fornecedores & Contatos da Equipe</strong>
+                  <div class="record-meta">Disponível também em modo offline ✅</div>
+                </div>
+                <span class="status-pill pill-ok">Protegido</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🧾 Evidências de Danos Registradas (<span id="dmgTotal">R$ 0,00</span>)</h3>
+          <div class="check-list" id="damageList" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: DEPOIS (RETOMADA, CRÉDITO & REDE LOCAL) -->
+      <section class="view" id="view-depois">
+        <div class="page-header">
+          <div>
+            <h2>Retomada Rápida & Rede Local (Depois)</h2>
+            <p>Orientações financeiras sem endividamento predatório, parcerias locais e ações para recuperar a clientela.</p>
+          </div>
+          <div class="ods-chips">
+            <span class="ods-chip" style="background:#A21942">ODS 8.3</span>
+            <span class="ods-chip" style="background:#FD9D24">ODS 11.5</span>
+            <span class="ods-chip" style="background:#19486A">ODS 17.17</span>
+            <span class="ods-chip" style="background:#E5243B">ODS 1.5</span>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>💳 Crédito & Alívio Fiscal</h3>
+            <p class="card-sub">Evite fechar por dívida cara após a reconstrução.</p>
+            <div class="check-list">
+              <div class="partner-card">
+                <strong>Prorrogação do DAS (Simples Nacional)</strong>
+                <p>Verifique portarias de calamidade pública para adiar tributos sem multa.</p>
+                <button class="btn" onclick="showToast('📘 Guia de prorrogação do DAS aberto!')">Ver passo a passo</button>
+              </div>
+              <div class="partner-card">
+                <strong>Crédito Emergencial com Carência</strong>
+                <p>Compare taxas de Cooperativas de Crédito locais e Pronampe Emergencial.</p>
+                <button class="btn" onclick="showToast('🏦 Simulador de carência e juros baixos aberto!')">Comparar linhas</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🤝 Rede Local de Apoio (Meta 17.17)</h3>
+            <p class="card-sub">Acionamento rápido de entidades parceiras na sua cidade.</p>
+            <div class="check-list">
+              <div class="partner-card">
+                <strong>Defesa Civil (199) & Bombeiros (193)</strong>
+                <p>Solicitar laudo de ocorrência / vistoria oficial para comprovação de sinistro.</p>
+                <button class="btn" onclick="showToast('📞 Modelo de solicitação de laudo da Defesa Civil copiado!')">Gerar pedido de laudo</button>
+              </div>
+              <div class="partner-card">
+                <strong>Sebrae / Associação Comercial Local</strong>
+                <p>Consultoria gratuita de retomada, renegociação e fornecedores alternativos.</p>
+                <button class="btn" onclick="showToast('🤝 Solicitação de mentoria de retomada enviada ao Sebrae!')">Pedir orientação</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>📣 Recuperação da Clientela</h3>
+            <p class="card-sub">Responde à dor da queda de movimento no bairro atingido.</p>
+            <div class="check-list">
+              <div class="partner-card">
+                <strong>Aviso "Estamos Reabrindo!" (WhatsApp)</strong>
+                <p>Gere uma mensagem pronta para clientes informando novo horário, delivery ou ponto provisório.</p>
+                <button class="btn btn-wa" onclick="showToast('💬 Mensagem de reabertura copiada para enviar aos clientes!')">Gerar aviso para clientes</button>
+              </div>
+              <div class="partner-card">
+                <strong>Vitrine Solidária do Bairro</strong>
+                <p>Divulgue seu negócio na rede local de apoio a pequenos comércios atingidos.</p>
+                <button class="btn btn-primary" onclick="showToast('🌟 Seu negócio foi publicado na Vitrine Local de Retomada!')">Publicar na Vitrine</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const prepItems = [
+      { id: "p1", title: "Mapeamento de risco do imóvel", desc: "Identificar altura histórica de alagamento e pontos críticos de água/energia.", done: true },
+      { id: "p2", title: "Estoque crítico elevado do chão", desc: "Manter mercadorias de maior valor em prateleiras acima de 1,20m ou pallets.", done: true },
+      { id: "p3", title: "Backup em nuvem de documentos e notas fiscais", desc: "Garantir comprovação de perdas mesmo se computadores/papéis forem destruídos.", done: true },
+      { id: "p4", title: "Protocolo de evacuação treinado com a equipe", desc: "Todos os trabalhadores sabem como sair com segurança e confirmar check-in.", done: false },
+      { id: "p5", title: "Lista de fornecedores alternativos fora da área de risco", desc: "Evitar parada total por bloqueio logístico de um único fornecedor.", done: false },
+      { id: "p6", title: "Reserva de emergência ou microseguro climático", desc: "Proteger o caixa para os primeiros 15 dias de inatividade sem dívida cara.", done: false }
+    ];
+
+    const crisisItems = [
+      { id: "cr1", title: "Confirmar alerta oficial e avisar toda a equipe", desc: "Prioridade absoluta: segurança física de todos os trabalhadores.", done: false },
+      { id: "cr2", title: "Desligar disjuntores e equipamentos elétricos", desc: "Evitar curto-circuito, incêndio e queima de maquinário.", done: false },
+      { id: "cr3", title: "Elevar ou retirar estoque perecível e equipamentos leves", desc: "Mover itens prioritários conforme plano preventivo.", done: false },
+      { id: "cr4", title: "Fotografar o estado do imóvel/estoque antes de sair", desc: "Serve como prova comparativa caso precise acionar seguro ou auxílio.", done: false },
+      { id: "cr5", title: "Evacuar o local com segurança e fechar acessos", desc: "Não permanecer no estabelecimento se houver risco de inundação rápida.", done: false }
+    ];
+
+    const teamMembers = [
+      { id: "t1", name: "Ana Paula (Atendimento)", phone: "(47) 99911-0001", status: "safe" },
+      { id: "t2", name: "Carlos Eduardo (Padeiro)", phone: "(47) 99911-0002", status: "safe" },
+      { id: "t3", name: "Mariana Silva (Caixa)", phone: "(47) 99911-0003", status: "safe" },
+      { id: "t4", name: "Lucas Ferreira (Estoque)", phone: "(47) 99911-0004", status: "safe" },
+      { id: "t5", name: "Juliana Costa (Cozinha)", phone: "(47) 99911-0005", status: "safe" },
+      { id: "t6", name: "Roberto Alves (Gestor)", phone: "(47) 99911-0006", status: "safe" }
+    ];
+
+    const damageRecords = [
+      {
+        id: "dmg1",
+        category: "Equipamentos / Máquinas",
+        value: 4200,
+        desc: "Exemplo inicial: Freezer horizontal atingido por oscilação elétrica e infiltração no depósito.",
+        date: "Exemplo demonstrativo • GPS: -27.2142, -49.6431"
+      }
+    ];
+
+    function switchView(viewId) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + viewId).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === viewId);
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 3400);
+    }
+
+    function toggleCrisisMode() {
+      const active = document.body.classList.toggle("crisis-mode");
+      const btn = document.getElementById("btnCrisisToggle");
+      const weatherBox = document.getElementById("weatherStatusBox");
+
+      if (active) {
+        btn.textContent = "✅ Encerrar Simulação de Crise";
+        weatherBox.innerHTML = `
+          <span class="status-pill pill-danger">🚨 ALERTA VERMELHO — Risco de Enchente</span>
+          <p style="font-size:0.84rem; margin-top:8px; color:#991b1b;">
+            Nível do rio subindo rapidamente. Acione o checklist de 15 minutos e confirme a equipe!
+          </p>
+          <button class="btn btn-danger" style="margin-top:10px;" onclick="switchView('durante')">
+            Ir para Protocolo de Crise →
+          </button>
+        `;
+        // Simula 2 colaboradores pendentes de confirmação para demo ficar realista
+        teamMembers[1].status = "pending";
+        teamMembers[3].status = "pending";
+        renderTeam();
+        showToast("🚨 Modo Crise ativado! Alerta simulado de enchente para Rio do Sul/SC.");
+      } else {
+        btn.textContent = "⚡ Simular Alerta de Enchente";
+        weatherBox.innerHTML = `
+          <span class="status-pill pill-ok">● Normal — Sem alertas ativos</span>
+          <p style="font-size:0.84rem; margin-top:8px; color:var(--muted);">
+            Integração prevista com <strong>Defesa Civil, CEMADEN e INMET</strong> para Rio do Sul / SC.
+          </p>
+          <button class="btn" style="margin-top:10px;" onclick="toggleCrisisMode()">
+            ⚡ Testar Alerta de Enchente
+          </button>
+        `;
+        teamMembers.forEach(m => m.status = "safe");
+        renderTeam();
+        showToast("✅ Simulação encerrada. Sistema voltou ao monitoramento normal.");
+      }
+    }
+
+    function renderPrep() {
+      const list = document.getElementById("prepList");
+      list.innerHTML = "";
+      let doneCount = 0;
+
+      prepItems.forEach(item => {
+        if (item.done) doneCount++;
+        const label = document.createElement("label");
+        label.className = "check-item" + (item.done ? " done" : "");
+        label.innerHTML = `
+          <input type="checkbox" ${item.done ? "checked" : ""} />
+          <div>
+            <div class="check-title">${item.title}</div>
+            <div class="check-desc">${item.desc}</div>
+          </div>
+        `;
+        label.querySelector("input").addEventListener("change", (e) => {
+          item.done = e.target.checked;
+          renderPrep();
+        });
+        list.appendChild(label);
+      });
+
+      const pct = Math.round((doneCount / prepItems.length) * 100);
+      document.getElementById("prepProgress").style.width = pct + "%";
+      document.getElementById("prepSummary").textContent = `${doneCount} de ${prepItems.length} ações concluídas (${pct}%)`;
+
+      // Atualiza Índice de Resiliência no Dashboard
+      const circle = document.getElementById("scoreCircle");
+      const val = document.getElementById("scoreValue");
+      const status = document.getElementById("scoreStatus");
+      circle.style.setProperty("--score", pct);
+      val.textContent = pct + "%";
+
+      if (pct >= 80) {
+        circle.style.setProperty("--score-color", "#16a34a");
+        status.className = "status-pill pill-ok";
+        status.textContent = "Alta Resiliência";
+      } else if (pct >= 50) {
+        circle.style.setProperty("--score-color", "#d97706");
+        status.className = "status-pill pill-warn";
+        status.textContent = "Atenção: Médio";
+      } else {
+        circle.style.setProperty("--score-color", "#dc2626");
+        status.className = "status-pill pill-danger";
+        status.textContent = "Risco Elevado";
+      }
+    }
+
+    function renderCrisisChecklist() {
+      const list = document.getElementById("crisisChecklist");
+      list.innerHTML = "";
+      crisisItems.forEach(item => {
+        const label = document.createElement("label");
+        label.className = "check-item" + (item.done ? " done" : "");
+        label.innerHTML = `
+          <input type="checkbox" ${item.done ? "checked" : ""} />
+          <div>
+            <div class="check-title">${item.title}</div>
+            <div class="check-desc">${item.desc}</div>
+          </div>
+        `;
+        label.querySelector("input").addEventListener("change", (e) => {
+          item.done = e.target.checked;
+          renderCrisisChecklist();
+        });
+        list.appendChild(label);
+      });
+    }
+
+    function resetCrisisChecklist() {
+      crisisItems.forEach(i => i.done = false);
+      renderCrisisChecklist();
+      showToast("Checklist de crise reiniciado.");
+    }
+
+    function renderTeam() {
+      const list = document.getElementById("teamList");
+      list.innerHTML = "";
+      let safeCount = 0;
+
+      teamMembers.forEach(m => {
+        if (m.status === "safe") safeCount++;
+        const row = document.createElement("div");
+        row.className = "team-row";
+
+        let pillHtml = `<span class="status-pill pill-ok">✅ Seguro</span>`;
+        if (m.status === "pending") pillHtml = `<span class="status-pill pill-warn">⏳ Aguardando</span>`;
+        if (m.status === "help") pillHtml = `<span class="status-pill pill-danger">🆘 Precisa de Ajuda</span>`;
+
+        row.innerHTML = `
+          <div class="team-info">
+            <strong>${m.name}</strong>
+            <span>${m.phone}</span>
+          </div>
+          <div class="team-actions">
+            ${pillHtml}
+            <button class="btn" style="padding:4px 8px; font-size:0.75rem;" onclick="cycleMemberStatus('${m.id}')">Alternar</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      document.getElementById("dashTeamSafe").textContent = `${safeCount} / ${teamMembers.length}`;
+    }
+
+    function cycleMemberStatus(id) {
+      const m = teamMembers.find(x => x.id === id);
+      if (!m) return;
+      const order = ["safe", "pending", "help"];
+      m.status = order[(order.indexOf(m.status) + 1) % order.length];
+      renderTeam();
+    }
+
+    function requestAllCheckin() {
+      teamMembers.forEach(m => m.status = "pending");
+      renderTeam();
+      showToast("📢 Pedido de check-in enviado via SMS/WhatsApp para os 6 colaboradores!");
+    }
+
+    function renderDamages() {
+      const list = document.getElementById("damageList");
+      list.innerHTML = "";
+      let total = 0;
+
+      damageRecords.forEach(r => {
+        total += Number(r.value) || 0;
+        const div = document.createElement("div");
+        div.className = "record-item";
+        div.innerHTML = `
+          <div>
+            <strong>${r.category} — ${Number(r.value).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</strong>
+            <div style="font-size:0.84rem; margin-top:3px;">${r.desc}</div>
+            <div class="record-meta">🕒 ${r.date}</div>
+          </div>
+          <span class="status-pill pill-ok">Registrado</span>
+        `;
+        list.appendChild(div);
+      });
+
+      document.getElementById("dmgTotal").textContent = total.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function addDamageRecord() {
+      const category = document.getElementById("dmgCategory").value;
+      const value = Number(document.getElementById("dmgValue").value);
+      const desc = document.getElementById("dmgDesc").value.trim();
+
+      if (!desc || !value) {
+        showToast("⚠️ Informe o valor estimado e a descrição do dano.");
+        return;
+      }
+
+      const now = new Date().toLocaleString("pt-BR");
+      damageRecords.unshift({
+        id: "dmg_" + Date.now(),
+        category,
+        value,
+        desc,
+        date: `${now} • GPS: -27.2142, -49.6431`
+      });
+
+      document.getElementById("dmgValue").value = "";
+      document.getElementById("dmgDesc").value = "";
+      renderDamages();
+      showToast("✅ Evidência registrada com carimbo de data e localização!");
+    }
+
+    function exportDamageReport() {
+      const total = damageRecords.reduce((acc, r) => acc + (Number(r.value) || 0), 0);
+      let txt = "RELATÓRIO DE EVIDÊNCIAS DE DANOS — RetomaMPE\n";
+      txt += "Empresa: Padaria & Café Central (ME) — Rio do Sul/SC\n";
+      txt += "Gerado em: " + new Date().toLocaleString("pt-BR") + "\n";
+      txt += "Prejuízo Total Estimado: " + total.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) + "\n\n";
+      damageRecords.forEach((r, i) => {
+        txt += `${i + 1}. [${r.category}] R$ ${r.value} — ${r.desc} (${r.date})\n`;
+      });
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "relatorio-evidencias-retomampe.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("📄 Relatório de comprovação de danos baixado!");
+    }
+
+    // Inicialização
+    renderPrep();
+    renderCrisisChecklist();
+    renderTeam();
+    renderDamages();
+  </script>
+</body>
+</html>

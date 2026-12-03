@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetomaMPE — Apresentação Hackathon 2026</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --dark: #0f172a;
+      --dark-2: #1e293b;
+      --primary: #1b4332;
+      --primary-2: #2d6a4f;
+      --mint: #52b788;
+      --mint-soft: #ecfdf5;
+      --accent: #0284c7;
+      --accent-soft: #f0f9ff;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: #cbd5e1;
+      color: var(--text);
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
+      padding: 48px 56px 40px;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    @media screen {
+      .slide {
+        margin: 24px auto;
+        box-shadow: 0 18px 48px rgba(15, 23, 42, 0.22);
+        border-radius: 6px;
+      }
+    }
+
+    /* Header & Footer comuns */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary-2);
+      background: var(--mint-soft);
+      border: 1px solid #bbf7d0;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .slide-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    h2.title {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    p.subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+
+    .slide-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: linear-gradient(135deg, var(--primary-2), var(--mint));
+      display: inline-block;
+    }
+
+    /* ==================== SLIDE 1: CAPA ==================== */
+    .slide-cover {
+      background: linear-gradient(135deg, #0b132b 0%, #0f172a 45%, #1b4332 100%);
+      color: #ffffff;
+      padding: 56px 64px;
+      justify-content: space-between;
+    }
+
+    .cover-glow-1 {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82, 183, 136, 0.28) 0%, rgba(82, 183, 136, 0) 70%);
+      top: -120px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    .cover-glow-2 {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.22) 0%, rgba(2, 132, 199, 0) 70%);
+      bottom: -140px;
+      left: -80px;
+      pointer-events: none;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(167, 243, 208, 0.28);
+      padding: 8px 16px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .cover-body {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      margin: auto 0;
+    }
+
+    .cover-center {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .cover-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #2d6a4f, #52b788);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 900;
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .cover-title {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .cover-subtitle {
+      font-size: 25px;
+      font-weight: 600;
+      color: #d1fae5;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .cover-desc {
+      font-size: 17.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      max-width: 660px;
+      margin-bottom: 24px;
+    }
+
+    .team-box {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-left: 4px solid #facc15;
+      border-radius: 12px;
+      padding: 12px 18px;
+    }
+
+    .team-box-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fde047;
+    }
+
+    .team-box-members {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .mascot-card {
+      background: #000000;
+      border: 1.5px solid rgba(250, 204, 21, 0.42);
+      border-radius: 22px;
+      padding: 16px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48), 0 0 28px rgba(82, 183, 136, 0.16);
+    }
+
+    .mascot-card img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      display: block;
+      border-radius: 14px;
+    }
+
+    .mascot-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fde047;
+    }
+
+    .cover-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 20px;
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+
+    .cover-pills {
+      display: flex;
+      gap: 10px;
+    }
+
+    .cover-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    /* ==================== SLIDE 2: PROBLEMA ==================== */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .problem-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--danger);
+      border-radius: 14px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .problem-card.warn { border-left-color: var(--warn); }
+    .problem-card.accent { border-left-color: var(--accent); }
+    .problem-card.dark { border-left-color: var(--dark); }
+
+    .card-tag {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--danger);
+    }
+
+    .problem-card.warn .card-tag { color: var(--warn); }
+    .problem-card.accent .card-tag { color: var(--accent); }
+    .problem-card.dark .card-tag { color: var(--dark-2); }
+
+    .problem-card h3 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .problem-card p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .callout-bar {
+      margin-top: 18px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #991b1b;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ==================== SLIDE 3: VALIDAÇÃO ==================== */
+    .val-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 28px;
+      flex: 1;
+    }
+
+    .interview-card {
+      background: linear-gradient(160deg, #0f172a 0%, #1b4332 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .interview-person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #52b788, #2d6a4f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .interview-person h3 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .interview-person span {
+      font-size: 14px;
+      color: #a7f3d0;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .quote-box {
+      background: rgba(255, 255, 255, 0.09);
+      border-left: 4px solid #52b788;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin: 18px 0;
+    }
+
+    .quote-box p {
+      font-size: 22px;
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
+    .quote-meta {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .val-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 10px;
+      width: fit-content;
+      margin-top: 14px;
+    }
+
+    .learnings-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .learning-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .learning-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .learning-item h4 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .learning-item p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    /* ==================== SLIDE 4: SOLUÇÃO (4 PILARES) ==================== */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      flex: 1;
+    }
+
+    .pillar-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pillar-card.c2 { border-top-color: var(--danger); }
+    .pillar-card.c3 { border-top-color: var(--accent); }
+    .pillar-card.c4 { border-top-color: var(--warn); }
+
+    .pillar-step {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary-2);
+    }
+
+    .pillar-card.c2 .pillar-step { color: var(--danger); }
+    .pillar-card.c3 .pillar-step { color: var(--accent); }
+    .pillar-card.c4 .pillar-step { color: var(--warn); }
+
+    .pillar-card h3 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    .pillar-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 4px;
+    }
+
+    .pillar-list li {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.4;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .pillar-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--primary-2);
+      font-weight: 900;
+    }
+
+    .pillar-card.c2 .pillar-list li::before { color: var(--danger); }
+    .pillar-card.c3 .pillar-list li::before { color: var(--accent); }
+    .pillar-card.c4 .pillar-list li::before { color: var(--warn); }
+
+    .pillar-ods {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    /* ==================== SLIDE 5: DEMO MVP ==================== */
+    .mvp-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      flex: 1;
+    }
+
+    .app-mock {
+      background: #0f172a;
+      border-radius: 16px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 195px 1fr;
+      gap: 16px;
+      color: #e2e8f0;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+
+    .mock-side {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mock-brand {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mock-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .mock-nav-item {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .mock-nav-item.active {
+      background: #1b4332;
+      color: #ffffff;
+    }
+
+    .mock-crisis-btn {
+      margin-top: auto;
+      background: #dc2626;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      padding: 9px;
+      border-radius: 8px;
+    }
+
+    .mock-main {
+      background: #f8fafc;
+      color: var(--dark);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mock-banner {
+      background: linear-gradient(90deg, #991b1b, #dc2626);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .mock-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .mock-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mock-card strong {
+      font-size: 13.5px;
+      color: var(--dark);
+    }
+
+    .mock-card span {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .mock-pill {
+      margin-top: auto;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary-2);
+      background: var(--mint-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .mvp-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .mvp-point {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    .mvp-point h4 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .mvp-point p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ==================== SLIDE 6: MODELO DE NEGÓCIO ==================== */
+    .flow-bar {
+      display: grid;
+      grid-template-columns: 1fr 48px 1fr 48px 1fr;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .flow-node {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      text-align: center;
+    }
+
+    .flow-node.center {
+      background: linear-gradient(135deg, #1b4332, #2d6a4f);
+      border-color: #1b4332;
+      color: #ffffff;
+    }
+
+    .flow-node.free {
+      background: #ecfdf5;
+      border-color: #86efac;
+    }
+
+    .flow-node > strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .flow-node span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .flow-node.center span {
+      color: #d1fae5;
+    }
+
+    .flow-arrow {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--primary-2);
+    }
+
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      flex: 1;
+    }
+
+    .biz-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .biz-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--dark);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--mint);
+    }
+
+    .biz-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .biz-card li {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.4;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .biz-card li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--primary-2);
+      font-weight: 800;
+    }
+
+    .biz-card strong {
+      color: var(--dark);
+    }
+
+    /* ==================== SLIDE 7: ODS & FECHAMENTO ==================== */
+    .slide-closing {
+      background: linear-gradient(135deg, #0f172a 0%, #1b4332 100%);
+      color: #ffffff;
+    }
+
+    .slide-closing .kicker {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(167, 243, 208, 0.3);
+      color: #a7f3d0;
+    }
+
+    .slide-closing .slide-num {
+      color: #94a3b8;
+    }
+
+    .slide-closing h2.title {
+      color: #ffffff;
+    }
+
+    .slide-closing p.subtitle {
+      color: #cbd5e1;
+    }
+
+    .ods-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .ods-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ods-badge {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 8px;
+      color: #ffffff;
+      width: fit-content;
+    }
+
+    .ods-8 { background: #a21942; }
+    .ods-9 { background: #fd6925; }
+    .ods-11 { background: #fd9d24; }
+    .ods-13 { background: #3f7e44; }
+    .ods-17 { background: #19486a; }
+
+    .ods-card h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .ods-card p {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.38;
+    }
+
+    .closing-statement {
+      background: rgba(82, 183, 136, 0.14);
+      border: 1px solid rgba(167, 243, 208, 0.35);
+      border-radius: 16px;
+      padding: 24px 30px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .closing-statement p {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .closing-statement span {
+      display: block;
+      margin-top: 10px;
+      font-size: 15px;
+      color: #a7f3d0;
+      font-weight: 600;
+    }
+
+    .slide-closing .slide-footer {
+      border-top-color: rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+    }
+
+    .slide-closing .brand-mini {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== SLIDE 1: CAPA ==================== -->
+  <section class="slide slide-cover">
+    <div class="cover-glow-1"></div>
+    <div class="cover-glow-2"></div>
+
+    <div class="cover-badge">
+      Hackathon 2026 • Jovem Programador / Senac • Desafio 03 — Gestão e Negócios
+    </div>
+
+    <div class="cover-body">
+      <div class="cover-center">
+        <div class="cover-brand-row">
+          <div class="cover-logo">R</div>
+          <h1 class="cover-title">RetomaMPE</h1>
+        </div>
+        <p class="cover-subtitle">Plataforma de Resiliência Climática para Micro e Pequenos Negócios</p>
+        <p class="cover-desc">
+          Preparação, resposta rápida em crise, proteção digital de dados e trilha de retomada financeira — no celular, offline e integrado ao WhatsApp.
+        </p>
+
+        <div class="team-box">
+          <span class="team-box-label">Equipe Norden • Integrantes</span>
+          <span class="team-box-members">Waldemar &nbsp;•&nbsp; Davi &nbsp;•&nbsp; Douglas &nbsp;•&nbsp; Kristian</span>
+        </div>
+      </div>
+
+      <div class="mascot-card">
+        <img src="mascote-norden.jpg" alt="Mascote Equipe Norden" />
+        <span class="mascot-caption">Equipe Norden</span>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <div><strong>Agenda ONU ODS 2030</strong> • Resiliência e Continuidade de Negócios</div>
+      <div class="cover-pills">
+        <span class="cover-pill">Modo Offline</span>
+        <span class="cover-pill">WhatsApp</span>
+        <span class="cover-pill">Cofre Digital</span>
+        <span class="cover-pill">Modelo B2B2C</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: O PROBLEMA ==================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">01 • O Problema</span>
+      <span class="slide-num">2 / 7</span>
+    </div>
+
+    <h2 class="title">O prejuízo que fecha pequenos negócios vai muito além da água</h2>
+    <p class="subtitle">Eventos climáticos extremos ameaçam a sobrevivência de MEIs e MPEs por uma combinação de perdas físicas, digitais e financeiras.</p>
+
+    <div class="grid-2x2">
+      <div class="problem-card">
+        <span class="card-tag">Impacto Imediato</span>
+        <h3>Destruição de Estoque e Estrutura</h3>
+        <p>Enchentes e tempestades atingem mercadorias, móveis e equipamentos em minutos, interrompendo o faturamento sem aviso suficiente.</p>
+      </div>
+
+      <div class="problem-card accent">
+        <span class="card-tag">Perda Silenciosa</span>
+        <h3>Documentos, Dados e Sistema Perdidos</h3>
+        <p>Papelada fiscal, cadastros de clientes e sistemas operacionais são destruídos ou paralisados — impedindo o negócio de voltar a rodar.</p>
+      </div>
+
+      <div class="problem-card warn">
+        <span class="card-tag">Lacuna Financeira</span>
+        <h3>Seguro Comum Não Cobre Enchente</h3>
+        <p>A maioria dos pequenos negócios não tem reserva de caixa para recomeçar e descobre tarde demais que apólices tradicionais excluem alagamentos.</p>
+      </div>
+
+      <div class="problem-card dark">
+        <span class="card-tag">Falta de Preparo</span>
+        <h3>Improviso na Hora da Crise</h3>
+        <p>Sem um plano simples de contingência, empreendedores e equipes correm riscos físicos, não conseguem comprovar danos e demoram para reabrir.</p>
+      </div>
+    </div>
+
+    <div class="callout-bar">
+      <span>⚠</span>
+      <span>Desafio Central: Como tornar micro e pequenos negócios preparados, resilientes e capazes de proteger pessoas e retomar rapidamente?</span>
+    </div>
+
+    <div class="slide-footer">
+      <span class="brand-mini"><span class="brand-dot"></span> RetomaMPE</span>
+      <span>Hackathon 2026 • Eixo Gestão e Negócios</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: VALIDAÇÃO REAL ==================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">02 • Validação Real</span>
+      <span class="slide-num">3 / 7</span>
+    </div>
+
+    <h2 class="title">Validado na prática com quem vive o risco no dia a dia</h2>
+    <p class="subtitle">Entrevista direta realizada com empreendedor real para testar as dores e evoluir o protótipo do RetomaMPE.</p>
+
+    <div class="val-layout">
+      <div class="interview-card">
+        <div>
+          <div class="interview-person">
+            <div class="avatar">RT</div>
+            <div>
+              <h3>Rogério Theiss, 30 anos</h3>
+              <span>Proprietário de loja de venda e conserto de celulares</span>
+            </div>
+          </div>
+
+          <div class="quote-box">
+            <p>“Uma empresa hoje sem ter um sistema não roda.”</p>
+          </div>
+
+          <p class="quote-meta">
+            Destacou espontaneamente que, além do estoque e dos móveis, a perda de <strong>documentos</strong>, <strong>dados de clientes</strong> e a <strong>falta de cobertura de seguro para enchentes</strong> são os maiores gargalos para recomeçar.
+          </p>
+        </div>
+
+        <div class="val-badge">✔ Confirmou que usaria o aplicativo antes da crise</div>
+      </div>
+
+      <div class="learnings-col">
+        <div class="learning-item">
+          <div class="learning-num">1</div>
+          <div>
+            <h4>Cofre Digital validado como dor prioritária</h4>
+            <p>A preocupação direta com perda de papelada, documentos e notas fiscais confirmou o valor da guarda digital em nuvem.</p>
+          </div>
+        </div>
+
+        <div class="learning-item">
+          <div class="learning-num">2</div>
+          <div>
+            <h4>Novo requisito incorporado ao MVP</h4>
+            <p>Adicionamos o <strong>Backup de Dados de Clientes e Sistema / Ordens de Serviço</strong> ao Cofre Digital para garantir continuidade operacional.</p>
+          </div>
+        </div>
+
+        <div class="learning-item">
+          <div class="learning-num">3</div>
+          <div>
+            <h4>Trilha pós-crise reforçada</h4>
+            <p>Como seguros comuns não cobrem enchentes, o guia de alívio fiscal (DAS), crédito com carência e apoio local (Sebrae/Defesa Civil) torna-se essencial.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="brand-mini"><span class="brand-dot"></span> RetomaMPE</span>
+      <span>Entrevista de Validação • Problema &amp; MVP</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: A SOLUÇÃO ==================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">03 • Solução Definida</span>
+      <span class="slide-num">4 / 7</span>
+    </div>
+
+    <h2 class="title">RetomaMPE: proteção completa em 4 pilares</h2>
+    <p class="subtitle">Plataforma leve no celular, com modo offline e integração ao WhatsApp, acompanhando o pequeno negócio em todo o ciclo da crise.</p>
+
+    <div class="pillars-grid">
+      <div class="pillar-card c1">
+        <span class="pillar-step">Pilar 01 • Antes</span>
+        <h3>Prevenção</h3>
+        <ul class="pillar-list">
+          <li>Autodiagnóstico rápido de risco do estabelecimento</li>
+          <li>Checklist preventivo prático e de baixo custo</li>
+          <li>Índice de Resiliência do negócio</li>
+        </ul>
+        <div class="pillar-ods">ODS 13.1 • ODS 11.b</div>
+      </div>
+
+      <div class="pillar-card c2">
+        <span class="pillar-step">Pilar 02 • Durante</span>
+        <h3>Resposta em Crise</h3>
+        <ul class="pillar-list">
+          <li>Alertas antecipados (Defesa Civil e INMET)</li>
+          <li>Protocolo rápido de 15 minutos que funciona offline</li>
+          <li>Check-in de segurança da equipe (vidas primeiro)</li>
+        </ul>
+        <div class="pillar-ods">ODS 13.3 • ODS 8.8 • ODS 3.d</div>
+      </div>
+
+      <div class="pillar-card c3">
+        <span class="pillar-step">Pilar 03 • Provas</span>
+        <h3>Cofre Digital</h3>
+        <ul class="pillar-list">
+          <li>Guarda em nuvem de CNPJ, notas fiscais e inventário</li>
+          <li><strong>Backup de dados de clientes e sistema</strong></li>
+          <li>Registro de danos com foto, data e GPS</li>
+        </ul>
+        <div class="pillar-ods">ODS 9.3 • ODS 8.3</div>
+      </div>
+
+      <div class="pillar-card c4">
+        <span class="pillar-step">Pilar 04 • Depois</span>
+        <h3>Retomada &amp; Rede</h3>
+        <ul class="pillar-list">
+          <li>Guia de alívio fiscal (prorrogação do DAS)</li>
+          <li>Comparativo de crédito emergencial com carência</li>
+          <li>Conexão com Sebrae, Defesa Civil e divulgação de reabertura</li>
+        </ul>
+        <div class="pillar-ods">ODS 8.3 • ODS 11.5 • ODS 17.17</div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="brand-mini"><span class="brand-dot"></span> RetomaMPE</span>
+      <span>Antes • Durante • Cofre Digital • Depois</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: DEMO DO MVP ==================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">04 • Protótipo MVP</span>
+      <span class="slide-num">5 / 7</span>
+    </div>
+
+    <h2 class="title">MVP Funcional: simples de usar sob pressão</h2>
+    <p class="subtitle">Interface pensada para o dia a dia do pequeno empreendedor, pronta para operar mesmo sem energia ou internet estável.</p>
+
+    <div class="mvp-layout">
+      <div class="app-mock">
+        <div class="mock-side">
+          <div class="mock-brand">
+            <span class="brand-dot" style="width:14px;height:14px;"></span>
+            RetomaMPE
+          </div>
+          <div style="font-size:11px;color:#86efac;">● Modo Offline Pronto</div>
+          <div class="mock-nav">
+            <div class="mock-nav-item">1. Prevenção</div>
+            <div class="mock-nav-item active">2. Crise &amp; Equipe</div>
+            <div class="mock-nav-item">3. Cofre &amp; Provas</div>
+            <div class="mock-nav-item">4. Retomada &amp; Rede</div>
+          </div>
+          <div class="mock-crisis-btn">🚨 MODO CRISE ATIVO</div>
+        </div>
+
+        <div class="mock-main">
+          <div class="mock-banner">ALERTA DEFESA CIVIL • Protocolo de 15 min ativado</div>
+          <div class="mock-cards">
+            <div class="mock-card">
+              <strong>⏱ Protocolo 15 min</strong>
+              <span>Ações em ordem de prioridade: energia, estoque crítico e evacuação segura.</span>
+              <span class="mock-pill">Funciona Offline</span>
+            </div>
+            <div class="mock-card">
+              <strong>👥 Check-in da Equipe</strong>
+              <span>Confirmação em 1 toque no celular/WhatsApp de que todos estão seguros.</span>
+              <span class="mock-pill">Vidas Primeiro</span>
+            </div>
+            <div class="mock-card">
+              <strong>🔐 Cofre &amp; Backup</strong>
+              <span>CNPJ, notas, fotos de danos com GPS e backup de clientes/sistema.</span>
+              <span class="mock-pill">Validado em Entrevista</span>
+            </div>
+            <div class="mock-card">
+              <strong>💳 Trilha de Retomada</strong>
+              <span>Alívio fiscal (DAS), crédito com carência e canais do Sebrae/Defesa Civil.</span>
+              <span class="mock-pill">Reabertura Ágil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mvp-highlights">
+        <div class="mvp-point">
+          <h4>Zero fricção na hora da emergência</h4>
+          <p>Botão de Modo Crise muda o painel imediatamente para o que importa: segurança das pessoas e checklist de 15 minutos.</p>
+        </div>
+        <div class="mvp-point">
+          <h4>Acessível no celular e via WhatsApp</h4>
+          <p>Desenhado como PWA leve para rodar em qualquer smartphone sem exigir computadores ou treinamentos complexos.</p>
+        </div>
+        <div class="mvp-point">
+          <h4>Provas prontas para crédito e seguro</h4>
+          <p>Documentação centralizada acelera o acesso a linhas de apoio, renegociação de tributos e comprovação de sinistros.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="brand-mini"><span class="brand-dot"></span> RetomaMPE</span>
+      <span>Demonstração do MVP • mvp-resiliencia.html</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: MODELO DE NEGÓCIO ==================== -->
+  <section class="slide">
+    <div class="slide-top">
+      <span class="kicker">05 • Modelo de Negócio</span>
+      <span class="slide-num">6 / 7</span>
+    </div>
+
+    <h2 class="title">Modelo B2B2C + Freemium: gratuito para MEIs e sustentável</h2>
+    <p class="subtitle">Eliminamos a barreira de custo para o pequeno empreendedor ao monetizar com instituições que ganham diretamente com sua sobrevivência.</p>
+
+    <div class="flow-bar">
+      <div class="flow-node">
+        <strong>Parceiros B2B / B2G</strong>
+        <span>Cooperativas, CDLs, Seguradoras e Prefeituras financiam via assinatura</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node center">
+        <strong>RetomaMPE</strong>
+        <span>Plataforma white-label / co-branded + dados agregados de resiliência</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node free">
+        <strong>MEIs e Microempresas</strong>
+        <span>Acesso <strong>100% gratuito</strong> no plano essencial via WhatsApp e PWA</span>
+      </div>
+    </div>
+
+    <div class="biz-grid">
+      <div class="biz-card">
+        <h3>Por que os Parceiros Pagam</h3>
+        <ul>
+          <li><strong>Cooperativas de Crédito:</strong> reduzem inadimplência da carteira PJ pós-desastre e fidelizam cooperados.</li>
+          <li><strong>Seguradoras:</strong> diminuem sinistros evitáveis e agilizam perícias com provas georreferenciadas.</li>
+          <li><strong>Prefeituras e Associações:</strong> evitam fechamento de empresas, preservam empregos, arrecadação e geram indicadores ODS.</li>
+        </ul>
+      </div>
+
+      <div class="biz-card">
+        <h3>Fontes de Receita</h3>
+        <ul>
+          <li><strong>SaaS Institucional (Principal):</strong> mensalidade/anuidade por faixa de empresas atendidas na cidade ou carteira.</li>
+          <li><strong>Plano Pro (Freemium B2C):</strong> opcional para EPPs com mais espaço no cofre, backup contínuo e múltiplas filiais.</li>
+          <li><strong>Parcerias de Retomada:</strong> encaminhamento qualificado para crédito com carência e seguros adaptados.</li>
+        </ul>
+      </div>
+
+      <div class="biz-card">
+        <h3>Canais e Custos</h3>
+        <ul>
+          <li><strong>Aquisição em Escala:</strong> distribuição via cooperativas, contadores, CDLs e WhatsApp (baixo CAC).</li>
+          <li><strong>Estrutura Enxuta:</strong> nuvem segura para o Cofre Digital, APIs de alertas climáticos e mensageria.</li>
+          <li><strong>Alta Escalabilidade:</strong> um único contrato institucional protege centenas de negócios locais.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="brand-mini"><span class="brand-dot"></span> RetomaMPE</span>
+      <span>Sustentabilidade Financeira • Gestão e Negócios</span>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: IMPACTO ODS 2030 & FECHAMENTO ==================== -->
+  <section class="slide slide-closing">
+    <div class="slide-top">
+      <span class="kicker">06 • Impacto &amp; Fechamento</span>
+      <span class="slide-num">7 / 7</span>
+    </div>
+
+    <h2 class="title">Alinhado à Agenda ONU ODS 2030</h2>
+    <p class="subtitle">Tecnologia acessível para fortalecer a resiliência climática, proteger trabalhadores e manter a economia local viva.</p>
+
+    <div class="ods-grid">
+      <div class="ods-card">
+        <span class="ods-badge ods-8">ODS 8</span>
+        <h4>Trabalho Decente e Crescimento</h4>
+        <p>Protege trabalhadores (8.8) e apoia a continuidade de micro e pequenas empresas (8.3).</p>
+      </div>
+
+      <div class="ods-card">
+        <span class="ods-badge ods-9">ODS 9</span>
+        <h4>Inovação e Infraestrutura</h4>
+        <p>Amplia o acesso de MPEs a serviços digitais e financeiros acessíveis (9.3).</p>
+      </div>
+
+      <div class="ods-card">
+        <span class="ods-badge ods-11">ODS 11</span>
+        <h4>Cidades Sustentáveis</h4>
+        <p>Reduz perdas econômicas causadas por desastres e fortalece planos locais (11.5 e 11.b).</p>
+      </div>
+
+      <div class="ods-card">
+        <span class="ods-badge ods-13">ODS 13</span>
+        <h4>Ação Contra o Clima</h4>
+        <p>Aumenta a capacidade de adaptação e alerta precoce frente a eventos extremos (13.1 e 13.3).</p>
+      </div>
+
+      <div class="ods-card">
+        <span class="ods-badge ods-17">ODS 17</span>
+        <h4>Parcerias e Meios</h4>
+        <p>Conecta setor público, cooperativas, associações e empreendedores (17.17).</p>
+      </div>
+    </div>
+
+    <div class="closing-statement">
+      <p>“Nenhum pequeno empreendedor deveria perder anos de trabalho por falta de preparo e apoio na hora certa.”</p>
+      <span>RetomaMPE — Resiliência Climática para Micro e Pequenos Negócios • Muito obrigado!</span>
+    </div>
+
+    <div class="slide-footer">
+      <span class="brand-mini"><span class="brand-dot"></span> RetomaMPE • Equipe Norden</span>
+      <span>Waldemar, Davi, Douglas e Kristian • Hackathon 2026</span>
+    </div>
+  </section>
+
+</body>
+</html>

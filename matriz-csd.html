@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matriz CSD — Desafio 03: Gestão e Negócios (ODS 2030)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+
+      /* Cores inspiradas no slide Senac Matriz CSD */
+      --certeza-bg: #c6dfb8;
+      --certeza-border: #8eb77a;
+      --certeza-accent: #2e5d24;
+
+      --suposicao-bg: #f3ef86;
+      --suposicao-border: #d4cc38;
+      --suposicao-accent: #6b6100;
+
+      --duvida-bg: #6f7b7d;
+      --duvida-border: #4e595b;
+      --duvida-text: #ffffff;
+      --duvida-accent: #e2e8f0;
+
+      /* Cores oficiais ODS ONU */
+      --ods-1: #E5243B;
+      --ods-3: #4C9F38;
+      --ods-8: #A21942;
+      --ods-9: #FD6925;
+      --ods-11: #FD9D24;
+      --ods-13: #3F7E44;
+      --ods-17: #19486A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1b2a4a 0%, #2a4365 60%, #2f6f4e 100%);
+      color: #fff;
+      padding: 24px 28px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .top-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    header h1 {
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .challenge-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 4px solid #f3ef86;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: #f1f5f9;
+      margin-top: 8px;
+    }
+
+    .toolbar {
+      max-width: 1440px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    button.primary {
+      background: #1b4332;
+      color: #fff;
+      border-color: #1b4332;
+    }
+
+    button.primary:hover {
+      background: #2d6a4f;
+    }
+
+    button.danger {
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    button.danger:hover {
+      background: #fef2f2;
+    }
+
+    .save-status {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 4px 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+    }
+
+    /* Painel ODS 2030 */
+    .ods-section {
+      max-width: 1440px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+    }
+
+    .ods-card-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .ods-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ods-header h2 {
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ods-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .ods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .ods-item {
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ods-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--ods-color);
+    }
+
+    .ods-item:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .ods-item.active {
+      border-color: var(--ods-color);
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .ods-item-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      padding-left: 6px;
+    }
+
+    .ods-num {
+      background: var(--ods-color);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .ods-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .ods-rule {
+      font-size: 0.78rem;
+      color: #475569;
+      padding-left: 6px;
+    }
+
+    .ods-collapsed .ods-grid {
+      display: none;
+    }
+
+    /* Board CSD */
+    .board {
+      max-width: 1440px;
+      margin: 20px auto 0;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .column {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      min-height: 520px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .column.drag-over {
+      background: #eff6ff;
+      border-color: #3b82f6;
+      border-style: dashed;
+    }
+
+    .column-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .column-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .col-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .col-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    .col-count {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* Post-it style (com canto dobrado igual ao slide) */
+    .postit {
+      position: relative;
+      padding: 14px 16px 12px;
+      border-radius: 4px 18px 4px 4px;
+      box-shadow: 2px 4px 10px rgba(15, 23, 42, 0.12);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      cursor: grab;
+      border: 1px solid transparent;
+    }
+
+    .postit:active {
+      cursor: grabbing;
+    }
+
+    .postit:hover {
+      transform: translateY(-2px);
+      box-shadow: 4px 8px 16px rgba(15, 23, 42, 0.16);
+    }
+
+    .postit.dragging {
+      opacity: 0.45;
+    }
+
+    .postit.dimmed {
+      opacity: 0.22;
+      filter: grayscale(0.6);
+    }
+
+    /* Canto cortado/dobrado estilo post-it do slide */
+    .postit::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 18px;
+      height: 18px;
+      background: linear-gradient(225deg, var(--surface) 48%, rgba(0, 0, 0, 0.14) 50%, rgba(0, 0, 0, 0.06) 100%);
+      border-bottom-left-radius: 4px;
+      pointer-events: none;
+    }
+
+    .postit[data-col="certezas"] {
+      background: var(--certeza-bg);
+      border-color: var(--certeza-border);
+      color: #172b12;
+    }
+
+    .postit[data-col="suposicoes"] {
+      background: var(--suposicao-bg);
+      border-color: var(--suposicao-border);
+      color: #2b2700;
+    }
+
+    .postit[data-col="duvidas"] {
+      background: var(--duvida-bg);
+      border-color: var(--duvida-border);
+      color: var(--duvida-text);
+    }
+
+    .postit-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+      padding-right: 16px;
+      outline: none;
+      border-radius: 4px;
+    }
+
+    .postit-body {
+      font-size: 0.87rem;
+      outline: none;
+      border-radius: 4px;
+      white-space: pre-wrap;
+    }
+
+    .postit-title:focus,
+    .postit-body:focus {
+      background: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 0 2px rgba(30, 41, 59, 0.25);
+      padding: 2px 5px;
+    }
+
+    .postit[data-col="duvidas"] .postit-title:focus,
+    .postit[data-col="duvidas"] .postit-body:focus {
+      background: rgba(0, 0, 0, 0.22);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4);
+    }
+
+    .postit-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.16);
+    }
+
+    .postit[data-col="duvidas"] .postit-footer {
+      border-top-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .postit-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .ods-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+    }
+
+    .postit-actions {
+      display: flex;
+      gap: 4px;
+      opacity: 0.75;
+      transition: opacity 0.15s;
+    }
+
+    .postit:hover .postit-actions,
+    .postit:focus-within .postit-actions {
+      opacity: 1;
+    }
+
+    .icon-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.55);
+      color: #1e293b;
+      font-size: 0.75rem;
+      padding: 3px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .postit[data-col="duvidas"] .icon-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+      transform: none;
+    }
+
+    .add-note-btn {
+      margin-top: 14px;
+      width: 100%;
+      justify-content: center;
+      border-style: dashed;
+      background: #f8fafc;
+      color: #475569;
+    }
+
+    .add-note-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Modal para editar ODS do post-it ou criar novo */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal h3 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .form-group textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .ods-checkboxes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .ods-check-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      padding: 6px 8px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .help-tip {
+      max-width: 1440px;
+      margin: 14px auto 0;
+      padding: 0 24px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding-bottom: 0;
+      }
+      .toolbar, .add-note-btn, .postit-actions, .help-tip, #toggleOdsBtn {
+        display: none !important;
+      }
+      .board {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .postit {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+      header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .postit, .ods-tag, .ods-num {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="top-badges">
+        <span class="pill">Hackathon 2026 • Jovem Programador / Senac</span>
+        <span class="pill">Desafio 03 — Eixo Gestão e Negócios</span>
+        <span class="pill">Agenda ONU • ODS 2030</span>
+      </div>
+      <h1>Matriz CSD — Resiliência de Micro e Pequenos Negócios</h1>
+      <div class="challenge-box">
+        <strong>Desafio:</strong> Eventos climáticos extremos podem interromper atividades, destruir estoques e equipamentos, afetar trabalhadores e ameaçar a sobrevivência de micro e pequenos negócios. Como podemos ajudar esses negócios a se tornarem mais preparados, resilientes e capazes de proteger pessoas, minimizar prejuízos e se recuperar mais rapidamente diante de situações como essas?
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <button class="primary" id="btnNewPostit">+ Novo Post-it</button>
+      <button id="btnPrint">🖨️ Imprimir / PDF</button>
+      <button id="btnExportJson">⬇️ Exportar JSON</button>
+      <button id="btnImportJson">⬆️ Importar JSON</button>
+      <input type="file" id="importFileInput" accept="application/json" style="display:none" />
+      <button id="btnExportMd">📝 Copiar Markdown</button>
+    </div>
+    <div class="toolbar-group">
+      <span class="save-status" id="saveStatus">Alterações salvas automaticamente</span>
+      <button class="danger" id="btnReset">↺ Restaurar Padrão</button>
+    </div>
+  </div>
+
+  <!-- Painel de Regras da ODS 2030 -->
+  <section class="ods-section">
+    <div class="ods-card-container" id="odsContainer">
+      <div class="ods-header">
+        <div>
+          <h2>🌍 Regras e Metas da ODS 2030 aplicadas ao Desafio</h2>
+          <div class="ods-hint">Clique em uma ODS para filtrar os post-its relacionados (clique novamente para mostrar todos).</div>
+        </div>
+        <button id="toggleOdsBtn">Ocultar painel</button>
+      </div>
+      <div class="ods-grid" id="odsGrid"></div>
+    </div>
+  </section>
+
+  <p class="help-tip">
+    💡 <strong>Como editar:</strong> Clique diretamente no título ou texto de qualquer post-it para alterar. Arraste e solte os post-its entre <strong>Certezas</strong>, <strong>Suposições</strong> e <strong>Dúvidas</strong> conforme sua equipe valida hipóteses. Clique nas etiquetas <strong>ODS</strong> ou no botão 🏷️ para alterar as metas vinculadas.
+  </p>
+
+  <!-- Quadro Matriz CSD -->
+  <main class="board" id="board">
+    <section class="column" data-col="certezas">
+      <div class="column-header">
+        <div>
+          <h2><span class="col-dot" style="background: var(--certeza-bg); border: 1px solid var(--certeza-border);"></span>Certezas</h2>
+          <div class="col-sub">eu já sei</div>
+        </div>
+        <span class="col-count" id="count-certezas">0</span>
+      </div>
+      <div class="notes-list" id="list-certezas"></div>
+      <button class="add-note-btn" data-add="certezas">+ Adicionar Certeza</button>
+    </section>
+
+    <section class="column" data-col="suposicoes">
+      <div class="column-header">
+        <div>
+          <h2><span class="col-dot" style="background: var(--suposicao-bg); border: 1px solid var(--suposicao-border);"></span>Suposições</h2>
+          <div class="col-sub">talvez seja útil</div>
+        </div>
+        <span class="col-count" id="count-suposicoes">0</span>
+      </div>
+      <div class="notes-list" id="list-suposicoes"></div>
+      <button class="add-note-btn" data-add="suposicoes">+ Adicionar Suposição</button>
+    </section>
+
+    <section class="column" data-col="duvidas">
+      <div class="column-header">
+        <div>
+          <h2><span class="col-dot" style="background: var(--duvida-bg); border: 1px solid var(--duvida-border);"></span>Dúvidas</h2>
+          <div class="col-sub">preciso descobrir</div>
+        </div>
+        <span class="col-count" id="count-duvidas">0</span>
+      </div>
+      <div class="notes-list" id="list-duvidas"></div>
+      <button class="add-note-btn" data-add="duvidas">+ Adicionar Dúvida</button>
+    </section>
+  </main>
+
+  <!-- Modal Criar / Editar Post-it & ODS -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3 id="modalTitle">Novo Post-it</h3>
+      <div class="form-group">
+        <label for="noteCol">Coluna da Matriz CSD</label>
+        <select id="noteCol">
+          <option value="certezas">Certezas (eu já sei)</option>
+          <option value="suposicoes">Suposições (talvez seja útil)</option>
+          <option value="duvidas">Dúvidas (preciso descobrir)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="noteTitle">Título curto</label>
+        <input type="text" id="noteTitle" placeholder="Ex: Falta de plano de contingência nas MPEs" />
+      </div>
+      <div class="form-group">
+        <label for="noteBody">Descrição / Detalhes</label>
+        <textarea id="noteBody" placeholder="Descreva a certeza, suposição ou dúvida..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Regras da ODS 2030 relacionadas</label>
+        <div class="ods-checkboxes" id="modalOdsChecks"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnCancelModal">Cancelar</button>
+        <button class="primary" id="btnSaveModal">Salvar Post-it</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "hackathon2026_matriz_csd_desafio03_v2";
+
+    const ODS_LIST = [
+      {
+        id: "ODS 13",
+        num: "ODS 13",
+        title: "Ação Contra a Mudança Global do Clima",
+        color: "#3F7E44",
+        rule: "Metas 13.1 e 13.3: Reforçar a resiliência e capacidade de adaptação a riscos climáticos (inclusive eventos recorrentes) e melhorar educação e alerta precoce."
+      },
+      {
+        id: "ODS 8",
+        num: "ODS 8",
+        title: "Trabalho Decente e Crescimento Econômico",
+        color: "#A21942",
+        rule: "Metas 8.3 e 8.8: Apoiar a sobrevivência de micro e pequenas empresas (com acesso financeiro sustentável) e garantir ambientes de trabalho seguros."
+      },
+      {
+        id: "ODS 11",
+        num: "ODS 11",
+        title: "Cidades e Comunidades Sustentáveis",
+        color: "#FD9D24",
+        rule: "Metas 11.5 e 11.b: Reduzir mortes, pessoas afetadas e perdas econômicas diretas por desastres climáticos com gestão integrada de risco (Marco de Sendai)."
+      },
+      {
+        id: "ODS 9",
+        num: "ODS 9",
+        title: "Indústria, Inovação e Infraestrutura",
+        color: "#FD6925",
+        rule: "Metas 9.1 e 9.3: Promover infraestrutura resiliente e ampliar o acesso de pequenos negócios a inovação, comprovação digital de danos e crédito acessível."
+      },
+      {
+        id: "ODS 3",
+        num: "ODS 3",
+        title: "Saúde e Bem-Estar",
+        color: "#4C9F38",
+        rule: "Meta 3.d: Reforçar a capacidade de alerta precoce, redução de riscos e gestão de riscos à saúde física e emocional em situações de emergência."
+      },
+      {
+        id: "ODS 1",
+        num: "ODS 1",
+        title: "Erradicação da Pobreza",
+        color: "#E5243B",
+        rule: "Meta 1.5: Construir a resiliência dos grupos mais vulneráveis e reduzir sua exposição a eventos extremos climáticos e choques econômicos."
+      },
+      {
+        id: "ODS 17",
+        num: "ODS 17",
+        title: "Parcerias e Meios de Implementação",
+        color: "#19486A",
+        rule: "Meta 17.17: Fomentar parcerias públicas, público-privadas e com a sociedade civil (Defesa Civil, Sebrae, cooperativas, associações) para prevenção e retomada."
+      }
+    ];
+
+    const DEFAULT_NOTES = [
+      // CERTEZAS (apenas fatos estruturais, regras do desafio/ODS e critérios metodológicos)
+      {
+        id: "c1",
+        col: "certezas",
+        title: "Impacto direto de eventos climáticos nas MPEs",
+        body: "Eventos climáticos extremos (especialmente enchentes) interrompem atividades, danificam estoques, equipamentos, móveis e documentos, ameaçando a sobrevivência de micro e pequenos negócios.",
+        ods: ["ODS 8", "ODS 11"]
+      },
+      {
+        id: "c2",
+        col: "certezas",
+        title: "Proteção das pessoas e trabalhadores é prioridade",
+        body: "Desastres ameaçam a integridade física, a saúde e a renda de trabalhadores e empreendedores. As Metas 8.8, 3.d e 1.5 exigem proteção às vidas e ambientes de trabalho seguros.",
+        ods: ["ODS 8", "ODS 3", "ODS 1"]
+      },
+      {
+        id: "c3",
+        col: "certezas",
+        title: "Resiliência e redução de perdas são regras da ODS 2030",
+        body: "A solução deve atender diretamente à Meta 13.1 (resiliência e adaptação a catástrofes climáticas) e à Meta 11.5 (reduzir mortes e perdas econômicas diretas causadas por desastres).",
+        ods: ["ODS 13", "ODS 11"]
+      },
+      {
+        id: "c4",
+        col: "certezas",
+        title: "Encerramento definitivo ≠ parada temporária ou baixa de CNPJ",
+        body: "Na pesquisa do hackathon, é obrigatório distinguir fechamento definitivo do negócio, fechamento temporário, encerramento de apenas uma unidade e baixa cadastral do CNPJ.",
+        ods: ["ODS 8"]
+      },
+      {
+        id: "c5",
+        col: "certezas",
+        title: "Casos preliminares só viram fatos após verificação",
+        body: "Relatos sem link primário acessível, valores conferidos e identificação confirmada não podem ser apresentados como provas definitivas — precisam passar pelo checklist de evidências.",
+        ods: ["ODS 17"]
+      },
+      {
+        id: "c6",
+        col: "certezas",
+        title: "Prejuízo vai além do dano físico ao imóvel",
+        body: "Quedas de energia, internet, bloqueio de vias e paralisação de fornecedores interrompem o fluxo de caixa mesmo quando o ponto comercial não é totalmente destruído.",
+        ods: ["ODS 9", "ODS 8"]
+      },
+
+      // SUPOSIÇÕES (hipóteses levantadas na pesquisa preliminar e possíveis caminhos de solução)
+      {
+        id: "s1",
+        col: "suposicoes",
+        title: "Reincidência climática e dívidas aceleram o fechamento",
+        body: "Hipótese dos relatos preliminares (ex.: RJ e RS): sofrer enchentes sucessivas após tentar reconstruir com endividamento torna a continuidade do pequeno negócio inviável (Metas 13.1 e 8.3).",
+        ods: ["ODS 13", "ODS 8"]
+      },
+      {
+        id: "s2",
+        col: "suposicoes",
+        title: "Destruição da comunidade derruba a clientela local",
+        body: "Mesmo quando o negócio consegue reabrir, o deslocamento de moradores e a perda do movimento no bairro podem inviabilizar o faturamento no pós-desastre (Meta 11.5).",
+        ods: ["ODS 11", "ODS 1"]
+      },
+      {
+        id: "s3",
+        col: "suposicoes",
+        title: "Dificuldade para registrar e comprovar danos trava recursos",
+        body: "Sem cofre digital (notas fiscais, inventário, fotos com data/localização), o empreendedor enfrenta barreiras para acionar seguros, crédito emergencial e auxílios (Meta 9.3).",
+        ods: ["ODS 9", "ODS 8"]
+      },
+      {
+        id: "s4",
+        col: "suposicoes",
+        title: "Alertas antecipados com checklist prático reduzem perdas",
+        body: "Avisos geolocalizados integrados a um passo a passo rápido (proteger estoque, desligar equipamentos, evacuar equipe) ajudam a salvar pessoas e reduzir prejuízos (Metas 13.3 e 3.d).",
+        ods: ["ODS 13", "ODS 3"]
+      },
+      {
+        id: "s5",
+        col: "suposicoes",
+        title: "Plano de contingência simples e guia pós-crise aceleram retomada",
+        body: "A ausência de plano prévio e a dificuldade de acessar orientações (crédito, renegociação, protocolos trabalhistas) podem ser mitigadas por um guia passo a passo acessível (Meta 11.b).",
+        ods: ["ODS 11", "ODS 13"]
+      },
+      {
+        id: "s6",
+        col: "suposicoes",
+        title: "Rede local de apoio e parcerias sustenta a recuperação",
+        body: "Conectar MPEs com Defesa Civil, Sebrae, associações comerciais, cooperativas de crédito e fornecedores alternativos reduz o tempo de inatividade (Meta 17.17).",
+        ods: ["ODS 17", "ODS 11"]
+      },
+
+      // DÚVIDAS (pendências de validação da pesquisa + perguntas críticas para o MVP)
+      {
+        id: "d1",
+        col: "duvidas",
+        title: "Quais 5+ casos reais de encerramento conseguimos comprovar?",
+        body: "Validar com URL primária, data, setor, porte, prejuízo conferido e tipo de fechamento os casos preliminares (Petrópolis/RJ, Venâncio Aires/RS, Ubá/MG) e levantar casos verificados em SC.",
+        ods: ["ODS 13", "ODS 8"]
+      },
+      {
+        id: "d2",
+        col: "duvidas",
+        title: "O que permitiu que negócios de SC se recuperassem?",
+        body: "Investigar exemplos citados de recuperação em SC (ex.: Rio do Sul, Aurora, Braço do Trombudo): quais práticas preventivas, reservas ou apoios fizeram diferença para não fecharem?",
+        ods: ["ODS 11", "ODS 8"]
+      },
+      {
+        id: "d3",
+        col: "duvidas",
+        title: "Qual é o maior gargalo real na decisão de fechar?",
+        body: "Entre perda de estoque/equipamentos, endividamento para reconstrução, queda de clientela e dificuldade de comprovar danos, qual fator pesa mais para o encerramento definitivo?",
+        ods: ["ODS 8", "ODS 9"]
+      },
+      {
+        id: "d4",
+        col: "duvidas",
+        title: "Como recebem alertas hoje e qual canal tem mais adesão?",
+        body: "Empreendedores agem diante de alertas da Defesa Civil/INMET? A solução precisa operar via WhatsApp e em modo offline para funcionar quando faltar energia e internet?",
+        ods: ["ODS 13", "ODS 9"]
+      },
+      {
+        id: "d5",
+        col: "duvidas",
+        title: "Quem paga pela solução e como engajar antes da crise?",
+        body: "Com caixa apertado, como motivar a prevenção antes do desastre e qual modelo financeiro é viável (ex.: B2B2C via cooperativas, seguradoras, associações comerciais ou prefeituras)?",
+        ods: ["ODS 8", "ODS 17"]
+      },
+      {
+        id: "d6",
+        col: "duvidas",
+        title: "Quais indicadores provam impacto nas metas ODS 2030?",
+        body: "Quais métricas (tempo médio de retomada, % de estoque protegido, trabalhadores alcançados, prejuízo evitado) demonstram resultados reais nas Metas 13.1, 11.5, 8.3 e 3.d?",
+        ods: ["ODS 13", "ODS 11", "ODS 3"]
+      }
+    ];
+
+    let notes = loadNotes();
+    let activeOdsFilter = null;
+    let editingNoteId = null;
+
+    function loadNotes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.error("Erro ao carregar localStorage:", e);
+      }
+      return structuredClone(DEFAULT_NOTES);
+    }
+
+    function saveNotes() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+      const status = document.getElementById("saveStatus");
+      status.textContent = "Salvo às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function getOdsMeta(id) {
+      return ODS_LIST.find(o => o.id === id) || { id, num: id, title: id, color: "#475569" };
+    }
+
+    function renderOdsPanel() {
+      const grid = document.getElementById("odsGrid");
+      grid.innerHTML = "";
+      ODS_LIST.forEach(ods => {
+        const div = document.createElement("div");
+        div.className = "ods-item" + (activeOdsFilter === ods.id ? " active" : "");
+        div.style.setProperty("--ods-color", ods.color);
+        div.innerHTML = `
+          <div class="ods-item-head">
+            <span class="ods-num">${ods.num}</span>
+            <span class="ods-title">${ods.title}</span>
+          </div>
+          <div class="ods-rule">${ods.rule}</div>
+        `;
+        div.addEventListener("click", () => {
+          activeOdsFilter = activeOdsFilter === ods.id ? null : ods.id;
+          renderOdsPanel();
+          renderBoard();
+        });
+        grid.appendChild(div);
+      });
+    }
+
+    function renderBoard() {
+      const cols = ["certezas", "suposicoes", "duvidas"];
+      cols.forEach(col => {
+        const list = document.getElementById("list-" + col);
+        list.innerHTML = "";
+        const colNotes = notes.filter(n => n.col === col);
+        document.getElementById("count-" + col).textContent = colNotes.length;
+
+        colNotes.forEach(note => {
+          const card = document.createElement("article");
+          card.className = "postit";
+          card.dataset.id = note.id;
+          card.dataset.col = note.col;
+          card.draggable = true;
+
+          if (activeOdsFilter && !(note.ods || []).includes(activeOdsFilter)) {
+            card.classList.add("dimmed");
+          }
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "postit-title";
+          titleEl.contentEditable = true;
+          titleEl.spellcheck = true;
+          titleEl.textContent = note.title;
+          titleEl.addEventListener("input", () => {
+            note.title = titleEl.textContent.trim();
+            saveNotes();
+          });
+
+          const bodyEl = document.createElement("div");
+          bodyEl.className = "postit-body";
+          bodyEl.contentEditable = true;
+          bodyEl.spellcheck = true;
+          bodyEl.textContent = note.body;
+          bodyEl.addEventListener("input", () => {
+            note.body = bodyEl.textContent.trim();
+            saveNotes();
+          });
+
+          // Evita arrastar quando o usuário está selecionando texto para editar
+          [titleEl, bodyEl].forEach(el => {
+            el.addEventListener("mousedown", e => { card.draggable = false; });
+            el.addEventListener("blur", () => { card.draggable = true; });
+          });
+
+          const footer = document.createElement("div");
+          footer.className = "postit-footer";
+
+          const tagsWrap = document.createElement("div");
+          tagsWrap.className = "postit-tags";
+          (note.ods || []).forEach(odsId => {
+            const meta = getOdsMeta(odsId);
+            const tag = document.createElement("span");
+            tag.className = "ods-tag";
+            tag.style.background = meta.color;
+            tag.textContent = meta.num;
+            tag.title = `${meta.num} — ${meta.title} (clique para editar tags)`;
+            tag.addEventListener("click", (e) => {
+              e.stopPropagation();
+              openModal(note.col, note);
+            });
+            tagsWrap.appendChild(tag);
+          });
+
+          const actions = document.createElement("div");
+          actions.className = "postit-actions";
+
+          const btnEdit = document.createElement("button");
+          btnEdit.className = "icon-btn";
+          btnEdit.title = "Editar post-it e ODS";
+          btnEdit.textContent = "🏷️";
+          btnEdit.addEventListener("click", () => openModal(note.col, note));
+
+          const btnMoveLeft = document.createElement("button");
+          btnMoveLeft.className = "icon-btn";
+          btnMoveLeft.title = "Mover para coluna anterior";
+          btnMoveLeft.textContent = "◀";
+          btnMoveLeft.disabled = col === "certezas";
+          btnMoveLeft.addEventListener("click", () => moveNoteColumn(note.id, -1));
+
+          const btnMoveRight = document.createElement("button");
+          btnMoveRight.className = "icon-btn";
+          btnMoveRight.title = "Mover para próxima coluna";
+          btnMoveRight.textContent = "▶";
+          btnMoveRight.disabled = col === "duvidas";
+          btnMoveRight.addEventListener("click", () => moveNoteColumn(note.id, 1));
+
+          const btnDel = document.createElement("button");
+          btnDel.className = "icon-btn";
+          btnDel.title = "Excluir post-it";
+          btnDel.textContent = "✕";
+          btnDel.addEventListener("click", () => {
+            if (confirm(`Excluir o post-it "${note.title || "sem título"}"?`)) {
+              notes = notes.filter(n => n.id !== note.id);
+              saveNotes();
+              renderBoard();
+            }
+          });
+
+          actions.append(btnEdit, btnMoveLeft, btnMoveRight, btnDel);
+          footer.append(tagsWrap, actions);
+          card.append(titleEl, bodyEl, footer);
+
+          // Drag & Drop events
+          card.addEventListener("dragstart", (e) => {
+            card.classList.add("dragging");
+            e.dataTransfer.setData("text/plain", note.id);
+            e.dataTransfer.effectAllowed = "move";
+          });
+
+          card.addEventListener("dragend", () => {
+            card.classList.remove("dragging");
+            document.querySelectorAll(".column").forEach(c => c.classList.remove("drag-over"));
+          });
+
+          list.appendChild(card);
+        });
+      });
+    }
+
+    function moveNoteColumn(id, delta) {
+      const cols = ["certezas", "suposicoes", "duvidas"];
+      const note = notes.find(n => n.id === id);
+      if (!note) return;
+      const idx = cols.indexOf(note.col) + delta;
+      if (idx >= 0 && idx < cols.length) {
+        note.col = cols[idx];
+        saveNotes();
+        renderBoard();
+      }
+    }
+
+    // Drop zones nas colunas
+    document.querySelectorAll(".column").forEach(colEl => {
+      colEl.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        colEl.classList.add("drag-over");
+      });
+      colEl.addEventListener("dragleave", () => {
+        colEl.classList.remove("drag-over");
+      });
+      colEl.addEventListener("drop", (e) => {
+        e.preventDefault();
+        colEl.classList.remove("drag-over");
+        const id = e.dataTransfer.getData("text/plain");
+        const note = notes.find(n => n.id === id);
+        if (note && note.col !== colEl.dataset.col) {
+          note.col = colEl.dataset.col;
+          saveNotes();
+          renderBoard();
+        }
+      });
+    });
+
+    // Modal logic
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const noteColInput = document.getElementById("noteCol");
+    const noteTitleInput = document.getElementById("noteTitle");
+    const noteBodyInput = document.getElementById("noteBody");
+    const modalOdsChecks = document.getElementById("modalOdsChecks");
+
+    function openModal(defaultCol = "certezas", existingNote = null) {
+      editingNoteId = existingNote ? existingNote.id : null;
+      modalTitle.textContent = existingNote ? "Editar Post-it" : "Novo Post-it";
+      noteColInput.value = existingNote ? existingNote.col : defaultCol;
+      noteTitleInput.value = existingNote ? existingNote.title : "";
+      noteBodyInput.value = existingNote ? existingNote.body : "";
+
+      const selectedOds = existingNote ? (existingNote.ods || []) : ["ODS 13"];
+      modalOdsChecks.innerHTML = "";
+      ODS_LIST.forEach(ods => {
+        const label = document.createElement("label");
+        label.className = "ods-check-label";
+        const checked = selectedOds.includes(ods.id) ? "checked" : "";
+        label.innerHTML = `
+          <input type="checkbox" value="${ods.id}" ${checked} />
+          <span class="ods-num" style="background:${ods.color}">${ods.num}</span>
+          <span>${ods.title.split(" ").slice(0, 3).join(" ")}...</span>
+        `;
+        modalOdsChecks.appendChild(label);
+      });
+
+      modalBackdrop.classList.add("open");
+      noteTitleInput.focus();
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      editingNoteId = null;
+    }
+
+    document.getElementById("btnNewPostit").addEventListener("click", () => openModal("certezas"));
+    document.querySelectorAll(".add-note-btn").forEach(btn => {
+      btn.addEventListener("click", () => openModal(btn.dataset.add));
+    });
+    document.getElementById("btnCancelModal").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    document.getElementById("btnSaveModal").addEventListener("click", () => {
+      const title = noteTitleInput.value.trim();
+      const body = noteBodyInput.value.trim();
+      const col = noteColInput.value;
+      const ods = Array.from(modalOdsChecks.querySelectorAll("input:checked")).map(i => i.value);
+
+      if (!title && !body) {
+        alert("Preencha ao menos o título ou a descrição do post-it.");
+        return;
+      }
+
+      if (editingNoteId) {
+        const note = notes.find(n => n.id === editingNoteId);
+        if (note) {
+          note.col = col;
+          note.title = title;
+          note.body = body;
+          note.ods = ods;
+        }
+      } else {
+        notes.push({
+          id: "n_" + Date.now(),
+          col,
+          title: title || "Novo Post-it",
+          body,
+          ods
+        });
+      }
+
+      saveNotes();
+      renderBoard();
+      closeModal();
+    });
+
+    // Toggle ODS panel
+    document.getElementById("toggleOdsBtn").addEventListener("click", (e) => {
+      const container = document.getElementById("odsContainer");
+      const collapsed = container.classList.toggle("ods-collapsed");
+      e.target.textContent = collapsed ? "Mostrar painel ODS" : "Ocultar painel";
+    });
+
+    // Print / PDF
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+    // Export JSON
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(notes, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "matriz-csd-desafio03-ods2030.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Import JSON
+    const importFileInput = document.getElementById("importFileInput");
+    document.getElementById("btnImportJson").addEventListener("click", () => importFileInput.click());
+    importFileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed)) throw new Error("Formato inválido");
+          notes = parsed;
+          saveNotes();
+          renderBoard();
+          alert("Matriz CSD importada com sucesso!");
+        } catch (err) {
+          alert("Erro ao importar arquivo JSON: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+      importFileInput.value = "";
+    });
+
+    // Export Markdown
+    document.getElementById("btnExportMd").addEventListener("click", async () => {
+      const labels = {
+        certezas: "Certezas (eu já sei)",
+        suposicoes: "Suposições (talvez seja útil)",
+        duvidas: "Dúvidas (preciso descobrir)"
+      };
+      let md = "# Matriz CSD — Desafio 03: Eixo Gestão e Negócios (ODS 2030)\n\n";
+      ["certezas", "suposicoes", "duvidas"].forEach(col => {
+        md += `## ${labels[col]}\n`;
+        notes.filter(n => n.col === col).forEach(n => {
+          const tags = (n.ods || []).length ? ` \`[${n.ods.join(", ")}]\`` : "";
+          md += `- **${n.title}**${tags}: ${n.body}\n`;
+        });
+        md += "\n";
+      });
+      try {
+        await navigator.clipboard.writeText(md);
+        alert("Matriz CSD copiada em formato Markdown para a área de transferência!");
+      } catch {
+        const blob = new Blob([md], { type: "text/markdown" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "matriz-csd-desafio03.md";
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    });
+
+    // Reset default
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (confirm("Deseja restaurar todos os post-its para o padrão inicial?")) {
+        notes = structuredClone(DEFAULT_NOTES);
+        activeOdsFilter = null;
+        saveNotes();
+        renderOdsPanel();
+        renderBoard();
+      }
+    });
+
+    // Init
+    renderOdsPanel();
+    renderBoard();
+  </script>
+</body>
+</html>
